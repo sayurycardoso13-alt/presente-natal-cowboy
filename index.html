@@ -69,6 +69,23 @@ h1.script{font-size:clamp(2.9rem,11vw,4.2rem);line-height:1.12;color:#fff;text-s
 .paper h2{color:#5a341d}
 .paper p{color:#43331f;margin-bottom:14px;font-size:1.02rem}
 .paper .sign{font-family:"Great Vibes",cursive;font-size:2rem;color:var(--wine);text-align:right;margin-top:6px}
+
+.sealed{background:linear-gradient(180deg,#fff8ea,#f7ecd4);color:#3a2c1c;border-radius:22px;padding:26px 22px;margin-top:18px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.35);border:1px solid rgba(233,196,106,.65)}
+.sealed .seal{font-size:2.2rem;margin-bottom:6px}
+.sealed h3{font-family:"Cormorant Garamond",serif;font-size:1.65rem;color:#5a341d;line-height:1.25;margin-bottom:10px}
+.sealed>p{color:#43331f;font-size:1rem;line-height:1.75}
+.sealed.isa{border:2px dashed rgba(142,36,52,.55);background:linear-gradient(180deg,#fff6f0,#fbe9e4)}
+.sealed.deus{box-shadow:0 18px 50px rgba(233,196,106,.28);border-color:var(--gold)}
+.open-letter-btn{margin-top:18px;background:linear-gradient(160deg,var(--wine),var(--wine2));color:#fff;border:none;font:800 .95rem "Plus Jakarta Sans";padding:15px 28px;border-radius:999px;cursor:pointer;box-shadow:0 14px 34px rgba(109,22,38,.4);animation:pulse 2.2s ease-in-out infinite}
+.full-letter{display:none;text-align:left;margin-top:22px;padding-top:20px;border-top:1px dashed rgba(90,52,29,.35)}
+.full-letter.open{display:block;animation:unfold .8s ease}
+@keyframes unfold{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.full-letter p{color:#33261a;font-size:1.03rem;line-height:1.8;margin-bottom:15px}
+.full-letter p:last-child{margin-bottom:0}
+.verse{margin-top:22px;text-align:center;background:linear-gradient(180deg,rgba(233,196,106,.18),rgba(13,31,22,.6));border:1px solid var(--gold);border-radius:22px;padding:28px 22px;animation:unfold .9s ease}
+.verse-text{font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-style:italic;color:#f7e7bd;line-height:1.4}
+.verse-ref{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--gold);margin:12px 0 14px}
+.verse p{color:#f3ecdc;font-size:1rem;line-height:1.75}
 /* sonhos */
 .dreams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
 .dream{background:rgba(13,31,22,.75);border:1px solid rgba(233,196,106,.4);border-radius:20px;padding:20px 14px;text-align:center}
@@ -168,12 +185,67 @@ h1.script{font-size:clamp(2.9rem,11vw,4.2rem);line-height:1.12;color:#fff;text-s
     <a class="music-btn" href="https://www.youtube.com/results?search_query=Linda+Flor+Jads+e+Jadson" target="_blank" rel="noopener noreferrer">▶ Ouvir no YouTube</a>
   </section>
 
-  <section class="card paper reveal">
-    <h2>Para Meu Marido ❤️</h2>
-    <p style="margin-top:14px">Meu amor, neste Natal eu só quero te agradecer. Obrigada por ser esse homem incrível, esse marido companheiro e esse pai maravilhoso para a nossa Isabela.</p>
-    <p>Que Deus continue abençoando nossa família, nossa casa e nossos sonhos. Que nunca falte amor, saúde, paz e união entre nós.</p>
-    <p>Eu te amo hoje, amanhã e em todos os Natais da nossa vida.</p>
-    <div class="sign">Com todo meu amor, Sayury ❤️</div>
+  <section class="card reveal" id="cartas-finais">
+    <h2>Três Cartinhas Para Você 💌</h2>
+    <p class="hint">Abra uma por uma, com calma, como se eu estivesse te entregando pessoalmente...</p>
+
+    <div class="sealed">
+      <div class="seal">❤️</div>
+      <h3>Uma cartinha pra você, meu amor… ❤️</h3>
+      <p>Antes de continuar, quero que tire um minutinho só seu. Escrevi algumas coisas que talvez eu não consiga dizer todos os dias, mas que carrego no coração. É sobre você, sobre nós e sobre tudo que vivemos até aqui. Com carinho, abra essa cartinha. 🤍</p>
+      <button class="open-letter-btn" type="button" data-open="carta-esposa">Abrir minha carta ❤️</button>
+      <div class="full-letter" id="carta-esposa">
+      <p>Meu amor,</p>
+      <p>Neste Natal, quero te agradecer por muito mais do que ser meu marido e pai da nossa menina. Quero que você saiba que eu vejo o homem que você é e admiro muito sua força, seu esforço e sua vontade de construir uma vida melhor para nós.</p>
+      <p>A gente já passou por tanta coisa, né? Tivemos dias lindos, dias difíceis, momentos em que nos entendemos e outros em que nem nós mesmos sabíamos como lidar com tudo. Mas, apesar dos nossos erros e diferenças, seguimos construindo nossa história.</p>
+      <p>Eu sei que também errei muitas vezes. E nunca quero deixar de reconhecer as vezes em que você me perdoou, teve paciência comigo e esperou que eu amadurecesse e encontrasse minha melhor versão. Talvez eu não consiga demonstrar sempre, mas sou grata por não ter desistido de nós em tantos momentos.</p>
+      <p>Admiro o quanto você trabalha, suas preocupações, suas renúncias e tudo que faz para que nossa família tenha um futuro melhor. Sei que nem sempre é fácil carregar tantas responsabilidades, mas quero que saiba que seu esforço não passa despercebido por mim.</p>
+      <p>E ver você sendo pai da Isa é uma das coisas mais bonitas da minha vida. Ela tem um amor enorme por você, e eu espero que você nunca tenha dúvidas do quanto é importante na vida dela.</p>
+      <p>Não somos uma família perfeita, mas somos uma família cheia de amor, sonhos e vontade de crescer. Quero continuar aprendendo com você, melhorando por nós e vivendo tudo aquilo que ainda nos espera.</p>
+      <p>Que Deus abençoe seus passos, seu trabalho e seu coração. Tenho orgulho do homem que você é e da família que estamos construindo.</p>
+      <p>Eu te amo. Feliz Natal, meu cowboy! ❤️</p>
+      </div>
+    </div>
+
+    <div class="sealed isa">
+      <div class="seal">🥹</div>
+      <h3>Papai, tenho uma surpresa pra você! 🥹❤️</h3>
+      <p>A mamãe guardou uma surpresinha minha pra você. Ainda não sei escrever, mas ela me ajudou a preparar esse carinho. Abre?</p>
+      <button class="open-letter-btn" type="button" data-open="carta-isa">Abrir minha cartinha, papai ❤️</button>
+      <div class="full-letter" id="carta-isa">
+      <p>Oi, papai!</p>
+      <p>Eu ainda sou pequenininha e não sei escrever, mas a mamãe quis deixar um recadinho meu pra você guardar.</p>
+      <p>Obrigada por trabalhar, cuidar de mim, me pegar no colo, fazer carinho e me encher de dengos. Eu sei que às vezes você chega cansado, tem suas preocupações e seus compromissos, mas eu amo quando você para tudo para ficar um pouquinho comigo.</p>
+      <p>Talvez eu ainda não entenda o tamanho do amor que você sente por mim, mas pode ter certeza de que o meu coraçãozinho é todinho apaixonado por você.</p>
+      <p>Quero crescer sabendo que sempre tive seu abraço, seu carinho e seu amor. E, mesmo quando eu ficar grandona, vou continuar sendo sua menininha.</p>
+      <p>Papai, nunca se esqueça: você é um dos maiores presentes que Deus me deu!</p>
+      <p>Eu te amo muito!</p>
+      <p>Com amor,<br>Sua Isa. ❤️</p>
+      </div>
+    </div>
+
+    <div class="sealed deus">
+      <div class="seal">✨</div>
+      <h3>Uma última mensagem para o seu coração ✨</h3>
+      <p>E antes de terminar, quero te convidar a ler algo com o coração tranquilo. Às vezes precisamos lembrar que não estamos sozinhos e que Deus vê até aquilo que ninguém mais consegue enxergar.</p>
+      <button class="open-letter-btn" type="button" data-open="carta-deus">Ler essa mensagem 🤍</button>
+      <div class="full-letter" id="carta-deus">
+      <p>Meu filho,</p>
+      <p>Eu conheço seu coração e sei de tudo aquilo que você enfrenta em silêncio. Conheço seu esforço, suas preocupações, os dias em que está cansado, mas mesmo assim encontra forças para continuar.</p>
+      <p>Eu vi suas lutas, seus recomeços, seus erros e suas tentativas de acertar. Sei o quanto você deseja oferecer o melhor para sua família e quantas vezes deixa suas próprias vontades para depois.</p>
+      <p>Quero que saiba que você não precisa ser forte o tempo inteiro. Seu valor não está apenas no quanto trabalha ou no que consegue conquistar. Você é amado pelo que é.</p>
+      <p>Continue cuidando da sua família, sendo presente na vida da sua filha e caminhando ao lado da mulher que escolheu para dividir a vida. Mas não se esqueça de cuidar de si mesmo e de confiar em Mim.</p>
+      <p>Ainda existem muitos sonhos para realizar, caminhos para percorrer e momentos lindos esperando por você.</p>
+      <p>Eu vejo seu esforço, conheço seu coração e estarei com você em cada etapa da sua caminhada.</p>
+      <p>Com amor,<br>Seu Pai. 🤍</p>
+      </div>
+    </div>
+
+    <div class="verse" id="verse" style="display:none">
+      <div class="verse-text">“Tudo o que fizerem, façam de todo o coração, como para o Senhor.”</div>
+      <div class="verse-ref">Colossenses 3:23</div>
+      <p>Que Deus continue abençoando suas mãos, seus sonhos e tudo aquilo que você faz por amor. ❤️</p>
+    </div>
   </section>
 
   <section class="card reveal">
@@ -250,6 +322,18 @@ document.querySelectorAll(".env").forEach(btn=>btn.addEventListener("click",()=>
   const box=document.getElementById(btn.dataset.letter);
   if(box)box.classList.toggle("open");
 }));
+
+document.querySelectorAll(".open-letter-btn").forEach(btn=>btn.addEventListener("click",()=>{
+  const box=document.getElementById(btn.dataset.open);
+  const opening=!box.classList.contains("open");
+  box.classList.toggle("open",opening);
+  btn.textContent=opening?"Fechar cartinha 🤍":btn.dataset.label;
+  if(opening&&btn.dataset.open==="carta-deus"){
+    const v=document.getElementById("verse");
+    if(v.style.display==="none")v.style.display="block";
+  }
+}));
+document.querySelectorAll(".open-letter-btn").forEach(b=>b.dataset.label=b.textContent);
 /* capa + confete */
 document.getElementById("openGift").addEventListener("click",()=>{
   const colors=["#e9c46a","#8e2434","#fdf6e9","#2c5a3c","#f2d492"];
