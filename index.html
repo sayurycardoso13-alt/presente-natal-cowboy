@@ -84,7 +84,7 @@ h1.script{font-size:clamp(2.9rem,11vw,4.2rem);line-height:1.12;color:#fff;text-s
 .modal-card img{width:100%;max-height:58vh;object-fit:cover;display:block}
 .modal-body{padding:18px}
 .modal-body h3{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:#f7e7bd}
-.modal-body p{color:var(--muted);font-size:.95rem;margin:4px 0 16px}
+.modal-body p{color:#f3ecdc;font-size:1.06rem;line-height:1.7;margin:6px 0 18px}
 .close-btn{background:linear-gradient(135deg,#f2d492,var(--gold2));color:#241a05;border:none;border-radius:999px;padding:11px 28px;font-weight:800;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -124,6 +124,13 @@ h1.script{font-size:clamp(2.9rem,11vw,4.2rem);line-height:1.12;color:#fff;text-s
       <div class="trunk"></div>
     </div>
     <div class="gifts">🎁🎁🎁</div>
+    <p class="hint" id="progress" style="margin:10px 0 4px">Você abriu 0 de 10 lembranças 🤍</p>
+  </section>
+
+  <section class="card paper" id="closing" style="display:none">
+    <h2>Uma surpresa para você 🤍</h2>
+    <p style="margin-top:14px">Essas bolinhas guardam muito mais do que fotografias. Guardam fases, descobertas, sonhos, mudanças e, principalmente, a nossa história. Que, sempre que você abrir uma delas, consiga voltar por alguns segundos àquele momento e sentir tudo de novo. Amo a vida que estamos construindo. E amo, principalmente, poder vivê-la ao seu lado. 🤍</p>
+    <div class="sign">Com todo meu amor, Sayury ❤️</div>
   </section>
 
   <section class="card reveal">
@@ -185,34 +192,42 @@ h1.script{font-size:clamp(2.9rem,11vw,4.2rem);line-height:1.12;color:#fff;text-s
 
 <script>
 const memories=[
- {t:"Momento 1",c:"Onde tudo começou a ganhar mais cor."},
- {t:"Momento 2",c:"Um dia de sol que ficou guardado no peito."},
- {t:"Momento 3",c:"Nosso maior tesouro em forma de família."},
- {t:"Momento 4",c:"Sorrisos que não cabem numa foto só."},
- {t:"Momento 5",c:"Cumplicidade em cada detalhe."},
- {t:"Momento 6",c:"Amor que só cresce com o tempo."},
- {t:"Momento 7",c:"Estilo, parceria e muita história."},
- {t:"Momento 8",c:"A paz de ter você por perto."},
- {t:"Momento 9",c:"Nosso lar, nossa base."},
- {t:"Momento 10",c:"Que venham muitos outros Natais juntos."}
+ {t:"Começo do relacionamento",c:"E pensar que tudo começou aqui… Éramos só dois, sem imaginar quantas histórias, sonhos e momentos ainda viveríamos juntos. 🤍"},
+ {t:"Primeira vez dele na praia",c:"Uma das primeiras aventuras de tantas que ainda viveríamos. Amo colecionar experiências ao seu lado e ver você descobrindo coisas novas."},
+ {t:"Nossa família",c:"Mal sabíamos que a vida ainda tinha tanto amor guardado pra nós. Hoje, olhar pra nossa família é enxergar um dos meus maiores motivos de gratidão."},
+ {t:"Ele sorrindo e eu fazendo careta",c:"Você com esse sorriso lindo e eu com minhas caras de sempre. 😂 Que sorte a minha ter alguém com quem posso ser exatamente quem sou."},
+ {t:"Chá de bebê da Isa",c:"Aqui já existia um amor imenso por alguém que ainda nem conhecíamos. Nosso mundo estava prestes a mudar da maneira mais linda!"},
+ {t:"Nossa família",c:"Meu lugar favorito nunca foi um lugar, sempre foram vocês. Minha família, meu amor e a vida que estamos construindo juntos. 🤍"},
+ {t:"Ele com a Isa",c:"Se existe uma coisa que aquece meu coração é ver o quanto essa menina é amada por você. Ela tem um pai que é completamente apaixonado por ela, e eu tenho o privilégio de assistir a esse amor de pertinho. 🥹"},
+ {t:"Chá de bebê da Isa",c:"A felicidade estava estampada nos nossos sorrisos. Tínhamos tantos planos, tanta ansiedade e um amor enorme esperando para ganhar um rostinho."},
+ {t:"Nós dois em 2024, sem saber da gravidez",c:"Em 2024, éramos nós dois, parceiros como sempre. E o mais engraçado é que já éramos três, só ainda não sabíamos. A vida já estava preparando a maior surpresa das nossas vidas. 🤍"},
+ {t:"EMAPA 2026",c:"2026, mais uma história pra nossa coleção! Rimos, brincamos, aproveitamos e fizemos mais uma daquelas memórias que dá vontade de guardar pra sempre. Que nunca nos faltem momentos assim!"}
 ];
 const pos=[[50,86],[36,196],[64,196],[24,308],[50,308],[76,308],[13,420],[38,420],[62,420],[87,420]];
 const tree=document.getElementById("tree");
+const viewed=new Set();
 memories.forEach((m,i)=>{
   const b=document.createElement("button");
   b.className="orn";b.type="button";b.setAttribute("aria-label",m.t);
   b.style.left=`calc(${pos[i][0]}% - 43px)`;b.style.top=(pos[i][1]-43)+"px";
-  b.innerHTML=`<img src="fotos/${i+1}.jpg" alt="${m.t}"><span>${m.t}</span>`;
+  b.innerHTML=`<img src="fotos/${i+1}.jpg" alt="${m.t}"><span>Momento ${i+1}</span>`;
   b.addEventListener("click",()=>{
     document.getElementById("modalImg").src=`fotos/${i+1}.jpg`;
     document.getElementById("modalTitle").textContent=m.t;
     document.getElementById("modalCaption").textContent=m.c;
     document.getElementById("photoModal").classList.add("open");
+    viewed.add(i);
+    document.getElementById("progress").textContent=`Você abriu ${viewed.size} de 10 lembranças 🤍`;
+    if(viewed.size===10){
+      const cl=document.getElementById("closing");
+      if(cl.style.display==="none"){cl.style.display="block";}
+    }
   });
   tree.appendChild(b);
 });
 const modal=document.getElementById("photoModal");
-document.getElementById("closeModal").addEventListener("click",()=>modal.classList.remove("open"));
+document.getElementById("closeModal").addEventListener("click",()=>{modal.classList.remove("open");
+  if(viewed.size===10){document.getElementById("closing").scrollIntoView({behavior:"smooth",block:"center"});}});
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
 document.querySelectorAll(".env").forEach(btn=>btn.addEventListener("click",()=>{
   const box=document.getElementById(btn.dataset.letter);
