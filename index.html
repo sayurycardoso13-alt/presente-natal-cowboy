@@ -112,7 +112,6 @@
       margin-bottom: 16px;
     }
 
-    /* Árvore com 10 bolinhas */
     .tree-wrap {
       position: relative;
       width: 100%;
@@ -185,7 +184,6 @@
       border-radius: 999px;
     }
 
-    /* Cartas interativas */
     .letters-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -202,3 +200,286 @@
       padding: 14px 16px;
       font-size: 0.96rem;
       font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .letter-box {
+      margin-top: 12px;
+      background: #f5eedf;
+      color: #1c2920;
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+      border-left: 5px solid var(--accent);
+    }
+
+    .letter-box.open {
+      display: block;
+    }
+
+    .main-letter p,
+    .dreams-list li {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--cream);
+    }
+
+    .dreams-list {
+      list-style: none;
+    }
+
+    .dreams-list li::before {
+      content: "✦ ";
+      color: var(--gold);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #182920;
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      max-width: 400px;
+      width: 100%;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .modal-card img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 18px;
+    }
+
+    .modal-body h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+
+    .modal-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: var(--gold);
+      color: #152018;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="tag">Natal · Família · 08/08/2023</div>
+      <h1>Feliz Natal, meu cowboy</h1>
+      <p class="subtitle">
+        Toque nas bolinhas douradas da árvore para reviver cada memória da nossa história.
+      </p>
+      <a
+        class="music-btn"
+        href="https://www.youtube.com/results?search_query=Linda+Flor+Jads+e+Jadson"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ▶ Ouvir "Linda Flor" — Jads &amp; Jadson
+      </a>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Nossa Árvore de Memórias</h2>
+      <p class="section-hint">10 fotos especiais da nossa caminhada</p>
+
+      <div class="tree-wrap">
+        <div class="star">★</div>
+        <div class="tree-shape">
+          <div class="tree-row">
+            <button class="ornament" type="button" data-index="0">
+              <img src="fotos/1.jpg" alt="Memória 1" onerror="this.style.opacity=0.25" />
+              <span>01</span>
+            </button>
+          </div>
+          <div class="tree-row">
+            <button class="ornament" type="button" data-index="1">
+              <img src="fotos/2.jpg" alt="Memória 2" onerror="this.style.opacity=0.25" />
+              <span>02</span>
+            </button>
+            <button class="ornament" type="button" data-index="2">
+              <img src="fotos/3.jpg" alt="Memória 3" onerror="this.style.opacity=0.25" />
+              <span>03</span>
+            </button>
+          </div>
+          <div class="tree-row">
+            <button class="ornament" type="button" data-index="3">
+              <img src="fotos/4.jpg" alt="Memória 4" onerror="this.style.opacity=0.25" />
+              <span>04</span>
+            </button>
+            <button class="ornament" type="button" data-index="4">
+              <img src="fotos/5.jpg" alt="Memória 5" onerror="this.style.opacity=0.25" />
+              <span>05</span>
+            </button>
+            <button class="ornament" type="button" data-index="5">
+              <img src="fotos/6.jpg" alt="Memória 6" onerror="this.style.opacity=0.25" />
+              <span>06</span>
+            </button>
+          </div>
+          <div class="tree-row">
+            <button class="ornament" type="button" data-index="6">
+              <img src="fotos/7.jpg" alt="Memória 7" onerror="this.style.opacity=0.25" />
+              <span>07</span>
+            </button>
+            <button class="ornament" type="button" data-index="7">
+              <img src="fotos/8.jpg" alt="Memória 8" onerror="this.style.opacity=0.25" />
+              <span>08</span>
+            </button>
+            <button class="ornament" type="button" data-index="8">
+              <img src="fotos/9.jpg" alt="Memória 9" onerror="this.style.opacity=0.25" />
+              <span>09</span>
+            </button>
+            <button class="ornament" type="button" data-index="9">
+              <img src="fotos/10.jpg" alt="Memória 10" onerror="this.style.opacity=0.25" />
+              <span>10</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">3 Cartinhas para Abrir</h2>
+      <p class="section-hint">Escolha uma para ler</p>
+
+      <div class="letters-grid">
+        <button class="letter-btn" type="button" data-letter="l1">
+          <span>1. O começo (08/08/2023)</span>
+          <span>▾</span>
+        </button>
+        <div class="letter-box" id="l1">
+          Desde 08/08/2023, cada dia ao seu lado virou o meu lugar favorito no mundo.
+        </div>
+
+        <button class="letter-btn" type="button" data-letter="l2">
+          <span>2. O nosso lar e a nossa família</span>
+          <span>▾</span>
+        </button>
+        <div class="letter-box" id="l2">
+          Olhar para o que construímos juntos — com amor, paciência e fé — é o maior presente que eu já ganhei.
+        </div>
+
+        <button class="letter-btn" type="button" data-letter="l3">
+          <span>3. Quando bater saudade</span>
+          <span>▾</span>
+        </button>
+        <div class="letter-box" id="l3">
+          Lembra que eu sempre vou escolher você, na estrada, na correria ou no silêncio de casa.
+        </div>
+      </div>
+    </section>
+
+    <section class="section main-letter">
+      <h2 class="section-title">Carta Principal</h2>
+      <p>Meu amor,</p>
+      <p>
+        Neste Natal, eu só queria parar um segundo para te agradecer por ser o meu porto seguro.
+        Você tem um jeito único de cuidar, de proteger e de fazer tudo parecer possível.
+      </p>
+      <p>
+        Que nunca falte paz na nossa casa, saúde para a nossa família e motivos para sorrirmos juntos.
+        Feliz Natal, meu cowboy.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Nossos Sonhos</h2>
+      <ul class="dreams-list">
+        <li>Ver o nosso cantinho cada vez mais pronto, acolhedor e do nosso jeito.</li>
+        <li>Viajar, colecionar estradas e criar ainda mais memórias com a nossa família.</li>
+        <li>Continuar crescendo juntos, com amor de verdade em cada estação.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="modal" id="photoModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="Memória selecionada" />
+      <div class="modal-body">
+        <h3 id="modalTitle">Memória</h3>
+        <p id="modalCaption"></p>
+        <button class="close-btn" type="button" id="closeModal">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const memories = [
+      { title: "Memória 01", caption: "Onde tudo começou a ganhar mais cor." },
+      { title: "Memória 02", caption: "Um dia de sol que ficou guardado no peito." },
+      { title: "Memória 03", caption: "Nosso maior tesouro em forma de família." },
+      { title: "Memória 04", caption: "Sorrisos que não cabem numa foto só." },
+      { title: "Memória 05", caption: "Cumplicidade em cada detalhe." },
+      { title: "Memória 06", caption: "Amor que só cresce com o tempo." },
+      { title: "Memória 07", caption: "Estilo, parceria e muita história." },
+      { title: "Memória 08", caption: "A paz de ter você por perto." },
+      { title: "Memória 09", caption: "Nosso lar, nossa base." },
+      { title: "Memória 10", caption: "Que venham muitos outros Natais juntos." }
+    ];
+
+    const modal = document.getElementById("photoModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCaption = document.getElementById("modalCaption");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll(".ornament").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.index);
+        const item = memories[idx] || { title: "Memória", caption: "" };
+        modalImg.src = `fotos/${idx + 1}.jpg`;
+        modalTitle.textContent = item.title;
+        modalCaption.textContent = item.caption;
+        modal.classList.add("open");
+      });
+    });
+
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    document.querySelectorAll(".letter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = document.getElementById(btn.dataset.letter);
+        if (box) box.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>
